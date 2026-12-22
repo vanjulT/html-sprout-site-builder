@@ -22,7 +22,7 @@ import {
 import { useI18n } from "@/lib/i18n";
 import { daysFromNow, formatShort, parseLocalIso } from "@/lib/datetime";
 import { VTC_VEHICLES, vtcNeedsVan } from "@/lib/pricing";
-import { PLACES, isEmail, isPhone, makeRef, type Terminal } from "@/lib/site";
+import { PLACES, isEmail, isPhone, type Terminal } from "@/lib/site";
 
 type Trip = "to" | "from" | "rt";
 type Search = {
@@ -132,7 +132,6 @@ function VtcPage() {
       setDone({
         title: t.vtc.successTitle,
         text: t.vtc.successText,
-        reference: makeRef("VTC"),
         lines: [
           [t.vtc.trip, `${a} → ${b}`],
           [t.vtc.date, dateLabel],
@@ -379,6 +378,7 @@ function VtcPage() {
             <SummaryRow label={t.vtc.travellers} value={travellers} />
             <SummaryRow label={t.vtc.extras} value={extras} />
             <p className="my-5 rounded-md bg-sun-soft px-4 py-3 text-[13.5px]">{t.vtc.noPayment}</p>
+            <Note>{t.common.demoNotice}</Note>
             <Button size="lg" className="w-full" onClick={send} disabled={busy}>
               <Send />
               {busy ? t.common.processing : t.vtc.send}

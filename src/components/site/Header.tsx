@@ -65,7 +65,7 @@ function AccountSheet({
     if (!isEmail(email)) return setError(t.common.errors.email);
     setError("");
     onOpenChange(false);
-    toast(t.account.sent(email));
+    toast(t.account.sent);
   };
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>

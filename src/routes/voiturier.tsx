@@ -29,7 +29,7 @@ import {
   valetQuote,
   type ValetOptionId,
 } from "@/lib/pricing";
-import { isEmail, isPhone, makeRef, type Terminal } from "@/lib/site";
+import { isEmail, isPhone, type Terminal } from "@/lib/site";
 
 type Search = { drop?: string | undefined; pick?: string | undefined; term?: Terminal | undefined };
 
@@ -106,7 +106,6 @@ function ValetPage() {
       setDone({
         title: t.valet.successTitle,
         text: t.valet.successText,
-        reference: makeRef("AV"),
         lines: [
           [t.valet.drop, formatShort(drop, t.locale)],
           [t.valet.pick, formatShort(pick, t.locale)],
@@ -267,12 +266,12 @@ function ValetPage() {
               value={q.options ? eur(q.options) : t.common.none}
             />
             <SummaryTotal label={t.common.total} value={eur(q.total)} suffix={t.common.vat} />
+            <Note>{t.common.demoNotice}</Note>
             <Button size="lg" className="w-full" onClick={pay} disabled={busy}>
               <Lock />
               {busy ? t.common.processing : t.valet.pay(eur(q.total))}
             </Button>
             {q.error && showDateError && <Note tone="error">{t.common.dateErrors[q.error]}</Note>}
-            <Note>{t.common.secure}</Note>
             <Note>{t.valet.rateNote}</Note>
           </Summary>
         }

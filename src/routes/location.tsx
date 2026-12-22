@@ -23,7 +23,7 @@ import {
 import { useI18n } from "@/lib/i18n";
 import { daysFromNow, formatShort, parseLocalIso } from "@/lib/datetime";
 import { CARS, RENTAL_OPTIONS, rentalQuote, type Car, type RentalOptionId } from "@/lib/pricing";
-import { isEmail, isPhone, makeRef, type Terminal } from "@/lib/site";
+import { isEmail, isPhone, type Terminal } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type Search = {
@@ -108,7 +108,6 @@ function RentalPage() {
       setDone({
         title: t.rental.successTitle,
         text: t.rental.successText,
-        reference: makeRef("AL"),
         lines: [
           [t.rental.vehicle, car ? `${t.rental.categories[car.id]} · ${car.model}` : "—"],
           [t.rental.start, `${formatShort(start, t.locale)} · ${place}`],
@@ -314,12 +313,12 @@ function RentalPage() {
               value={q.options ? eur(q.options) : t.common.none}
             />
             <SummaryTotal label={t.common.total} value={eur(q.total)} suffix={t.common.vat} />
+            <Note>{t.common.demoNotice}</Note>
             <Button size="lg" className="w-full" onClick={pay} disabled={busy}>
               <Lock />
               {busy ? t.common.processing : t.rental.pay}
             </Button>
             {q.error && showDateError && <Note tone="error">{t.common.dateErrors[q.error]}</Note>}
-            <Note>{t.common.secure}</Note>
             <Note>{t.rental.idNote}</Note>
             <Note>{t.rental.depositNote}</Note>
           </Summary>

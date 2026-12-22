@@ -23,7 +23,7 @@ import {
 } from "@/components/site/form";
 import { useI18n } from "@/lib/i18n";
 import { SUBSCRIPTION } from "@/lib/pricing";
-import { isEmail, isPhone, makeRef } from "@/lib/site";
+import { isEmail, isPhone } from "@/lib/site";
 
 export const Route = createFileRoute("/abonnement")({
   head: () => ({
@@ -81,7 +81,6 @@ function SubscriptionPage() {
       setDone({
         title: t.sub.successTitle,
         text: t.sub.successText,
-        reference: makeRef("AB"),
         lines: [
           [t.sub.formula, t.sub.formulaValue],
           [t.sub.included, t.sub.includedValue],
@@ -267,11 +266,11 @@ function SubscriptionPage() {
                 value={eur(SUBSCRIPTION.pricePerYear)}
                 suffix={t.common.vat}
               />
+              <Note>{t.common.demoNotice}</Note>
               <Button size="lg" className="w-full" onClick={pay} disabled={busy}>
                 <Lock />
                 {busy ? t.common.processing : t.sub.pay}
               </Button>
-              <Note>{t.common.secure}</Note>
             </Summary>
           }
         />
